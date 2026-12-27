@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>กินอะไรดี · บันทึกแคลอรี่</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <h1>กินอะไรดี</h1>
+      <p id="todayLabel"></p>
+    </div>
+    <span id="modeBadge" class="badge" hidden></span>
+  </header>
+
+  <main>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <section class="card summary" aria-labelledby="summaryTitle">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52"/>
+          <circle id="ringValue" class="ring-value" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="ring-text">
+          <strong id="totalKcal">0</strong>
+          <span>kcal</span>
+        </div>
+      </div>
+      <div class="summary-info">
+        <h2 id="summaryTitle">แคลอรี่วันนี้</h2>
+        <p id="remainText" class="remain"></p>
+        <label class="goal">เป้าต่อวัน
+          <input id="goalInput" type="number" min="500" max="10000" step="50" inputmode="numeric">
+          kcal
+        </label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="addTitle">
+      <h2 id="addTitle">บันทึกมื้ออาหาร</h2>
+      <div class="actions">
+        <button id="cameraBtn" class="btn primary" type="button">📷 ถ่ายรูป</button>
+        <label class="btn soft" for="fileInput">🖼️ เลือกรูป</label>
+        <input id="fileInput" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp">
+        <button id="manualBtn" class="btn ghost" type="button">✏️ เพิ่มเอง</button>
+      </div>
+
+      <div id="cameraBox" class="media" hidden>
+        <video id="video" autoplay playsinline muted></video>
+        <div class="actions">
+          <button id="shootBtn" class="btn primary" type="button">ถ่าย</button>
+          <button id="cameraCancelBtn" class="btn ghost" type="button">ยกเลิก</button>
+        </div>
+      </div>
+
+      <div id="previewBox" class="media" hidden>
+        <img id="preview" alt="รูปอาหารที่เลือก">
+        <div class="actions">
+          <button id="analyzeBtn" class="btn primary" type="button">✨ วิเคราะห์แคลอรี่</button>
+          <button id="discardBtn" class="btn ghost" type="button">ยกเลิก</button>
+        </div>
+        <p class="hint">เมื่อกดวิเคราะห์ รูปนี้จะถูกส่งไปยัง OpenAI</p>
+      </div>
+
+      <p id="status" class="status" role="status" hidden></p>
+
+      <form id="editor" class="editor" hidden novalidate>
+        <p id="aiNote" class="hint"></p>
+        <div id="rows"></div>
+        <button id="addRowBtn" class="btn ghost small" type="button">+ เพิ่มเมนู</button>
+        <div class="editor-foot">
+          <span>รวม <strong id="editorTotal">0</strong> kcal</span>
+          <span class="actions">
+            <button id="editorCancelBtn" class="btn ghost" type="button">ยกเลิก</button>
+            <button class="btn primary" type="submit">บันทึก</button>
+          </span>
+        </div>
+        <p id="editorError" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="listTitle">
+      <h2 id="listTitle">วันนี้กินอะไรบ้าง</h2>
+      <ul id="mealList" class="meals"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="weekTitle">
+      <h2 id="weekTitle">ย้อนหลัง 7 วัน</h2>
+      <p class="hint">แตะแท่งเพื่อดูรายการของวันนั้น · เส้นประคือเป้าต่อวัน</p>
+      <div id="chart" class="chart">
+        <div id="goalLine" class="goal-line" aria-hidden="true"></div>
+      </div>
+      <details>
+        <summary>ดูเป็นตาราง</summary>
+        <table>
+          <thead><tr><th>วันที่</th><th>kcal</th></tr></thead>
+          <tbody id="weekTable"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <p class="disclaimer">ค่าแคลอรี่เป็นการประมาณจาก AI ไม่ใช่คำแนะนำทางการแพทย์ · ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden>
+    <span>ลบรายการแล้ว</span>
+    <button id="undoBtn" type="button">เลิกลบ</button>
+  </div>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
